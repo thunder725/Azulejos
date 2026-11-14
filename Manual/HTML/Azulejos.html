@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1">
+    <title>Azulejos — Keep Talking and Nobody Explodes Module</title>
+    <link rel="stylesheet" type="text/css" href="css/font.css">
+    <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <script src="js/ktane-utils.js"></script>
+    <script src="js/ruleseed.js"></script>
+    <script>
+        const tiles = [    ['V', 'f'], ['e', 'f'], ['D', 'f'], ['2', 'f'], ['i', 'f'], ['C', 'f'], ['s', 'f'],
+                        ['1', 'f'], ['E', 'f'], ['k', 'f'], ['l', 'f'], ['j', 'f'], ['a', 'f'], ['x', 'f'],
+                        ['h', 'f'], ['`', 'f'], ['W', 'f'], ['n', 'f'], [':', 'f'], ['8', 'f'], ['H', 'f'],
+                        ['f', 'f'], ['F', 'f'], ['g', 'f'], ['9', 'f'], ['L', 'f'], ['G', 'f'], ['7', 'f'],
+                        ['O', 'f'], ['A', 'f'], ['c', 'f'], ['w', 'f'], ['m', 'f'], ['6', 'f'], ['r', 'f'],
+                        ['I', 'f'], [';', 'f'], ['p', 'f'], ['y', 'f'], ['q', 'f'], ['B', 'f'], ['X', 'f'],
+                        ['S', 'f'], ['0', 'f'], ['t', 'f'], ['_', 'f'], ['5', 'f'], ['^', 'f'], [')', 'f'],
+                        ['?', 's'], ['J', 'f'], ['/', 'f'], ['K', 'f'], [']', 'f'], ['Y', 'f'],    ['N', 'f'],
+                        ['b', 'f'], ['a', 's'], ['c', 's'], ['e', 's'], ['k', 's'], ['l', 's'], ['n', 's'],
+                        ['p', 's'], ['q', 's'], ['v', 's'], ['z', 's'], ['B', 's'], ['D', 's'], ['F', 's'],
+                        ['G', 's'], ['J', 's'], ['K', 's'], ['P', 's'], ['Q', 's'], ['R', 's'], ['U', 's'],
+                        ['V', 's'], ['Z', 's'], ['6', 's'], ['8', 's'], ['=', 's'], [';', 's'], [':', 's'],
+                        ['$', 's'], ['*', 's'], ['+', 's'], ['{', 's'], ['}', 's'], ['|', 's'], ['>', 's'] ];
+        var selectedTiles = [];
+        
+        function setDefaultRules() {
+            selectedTiles = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48];
+            showTable();
+        }
+        
+        function setRules(rnd) {
+            selectedTiles = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91];
+            rnd.shuffleFisherYates(selectedTiles);
+            showTable();
+        }
+        
+        function showTable() {
+            var tileTable = document.querySelector(".tile-container");
+            tileTable.innerHTML = "";
+            
+            for (var r = 0; r < 7; r ++){
+                var row = tileTable.insertRow();
+                for (var c = 0; c < 7; c++){
+                    var cell = row.insertCell();
+                    cell.setAttribute("class", tiles[selectedTiles[7*r + c]][1] == 'f' ? "freetiles" : "symmetry");
+                    cell.innerText = tiles[selectedTiles[7*r + c]][0];
+                }
+            }
+        }
+    </script>
+    <style>
+        p.emphasis {
+            font-weight: bold;
+        }
+        table.tile-container td {
+            font-size: 64pt;
+            color: #6aa4c7;
+            padding: 0;
+            display: inline-block;
+            line-height: 63px;
+            width: 63px;
+            border: none;
+            text-align: end;
+        }
+        table.tile-container {
+            border: none;
+        }
+        .freetiles {
+            font-family: 'FreeTiles';
+        }
+        .symmetry {
+            font-family: 'Symmetry BRK';
+        }
+        table.tile-container td.inverted {
+            color: #FFF;
+            background: #1C6CF0;
+        }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <div class="page page-bg-01">
+            <div class="page-header">
+                <span class="page-header-doc-title">Keep Talking and Nobody Explodes Mod</span>
+                <span class="page-header-section-title">Azulejos</span>
+            </div>
+            <div class="page-content">
+                <img src="img/Component/Azulejos.svg" class="diagram">
+                <h2>On the Subject of Azulejos</h2>
+                <p class="flavour-text">What a charming, rustic, backsplash. Reminds me of my grandma, if my grandma were in the habit of fabricating explosives.</p>
+                <p>&emsp;&emsp;Find a path that moves through the 5x5 grid of tiles on the module and hover along it. When the path terminates, the module will solve once the grid is exited through the tile the path terminates at.</p>
+                <p>
+                    The row and column of the path’s starting point in the 7x7 grid of tiles in the manual are the number of batteries and the number of ports, in either order; the starting tile will always be on the edge of the 5x5 grid.<br>
+                    A copy of the path exists in both grids visiting the same tiles (with exceptions; see below). Any tiles on the path that share an edge are visited consecutively. Hovering over a tile that is not part of the path will cause a strike; only one strike will occur until you return to the path.
+                </p>
+                <p class="emphasis">Tiles on the module that are inverted (blue on white vs. white on blue) with respect to how they appear in the manual correspond to the diametrically opposite cell in the 7x7 grid. Hence, there are usually 4 possibilities for the starting tile.</p>
+                <table class="tile-container centered">
+                    <tr>
+                        <td class="freetiles">V</td>
+                        <td class="freetiles">e</td>
+                        <td class="freetiles">D</td>
+                        <td class="freetiles">2</td>
+                        <td class="freetiles">i</td>
+                        <td class="freetiles">C</td>
+                        <td class="freetiles">s</td>
+                    </tr>
+                    <tr>
+                        <td class="freetiles">1</td>
+                        <td class="freetiles">E</td>
+                        <td class="freetiles">k</td>
+                        <td class="freetiles">l</td>
+                        <td class="freetiles">j</td>
+                        <td class="freetiles">a</td>
+                        <td class="freetiles">x</td>
+                    </tr>
+                    <tr>
+                        <td class="freetiles">h</td>
+                        <td class="freetiles">`</td>
+                        <td class="freetiles">W</td>
+                        <td class="freetiles">n</td>
+                        <td class="freetiles">:</td>
+                        <td class="freetiles">8</td>
+                        <td class="freetiles">H</td>
+                    </tr>
+                    <tr>
+                        <td class="freetiles">f</td>
+                        <td class="freetiles">F</td>
+                        <td class="freetiles">g</td>
+                        <td class="freetiles">9</td>
+                        <td class="freetiles">L</td>
+                        <td class="freetiles">G</td>
+                        <td class="freetiles">7</td>
+                    </tr>
+                    <tr>
+                        <td class="freetiles">O</td>
+                        <td class="freetiles">A</td>
+                        <td class="freetiles">c</td>
+                        <td class="freetiles">w</td>
+                        <td class="freetiles">m</td>
+                        <td class="freetiles">6</td>
+                        <td class="freetiles">r</td>
+                    </tr>
+                    <tr>
+                        <td class="freetiles">I</td>
+                        <td class="freetiles">;</td>
+                        <td class="freetiles">p</td>
+                        <td class="freetiles">y</td>
+                        <td class="freetiles">q</td>
+                        <td class="freetiles">B</td>
+                        <td class="freetiles">X</td>
+                    </tr>
+                    <tr>
+                        <td class="freetiles">S</td>
+                        <td class="freetiles">0</td>
+                        <td class="freetiles">t</td>
+                        <td class="freetiles">_</td>
+                        <td class="freetiles">5</td>
+                        <td class="freetiles">^</td>
+                        <td class="freetiles">)</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="page-footer relative-footer">Page 1 of 1</div>
+        </div>
+    </div>
+</body>
+</html>
